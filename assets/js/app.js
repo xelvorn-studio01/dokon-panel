@@ -7,7 +7,7 @@
 //  Eslatma: #... (hash) ishlatilmaydi - Telegram unga o'z ma'lumotini yozadi.
 // ============================================================
 (function () {
-  var VERSION = "11"; // v17: 🎨 Dizayn A/B/C. Fayllar o'zgarganda oshiring (eski kesh ishlatilmasligi uchun)
+  var VERSION = "13"; // v17: 🎨 Dizayn A/B/C. Fayllar o'zgarganda oshiring (eski kesh ishlatilmasligi uchun)
 
   // ===== BO'LIMLAR RO'YXATI =====
   // Yangi bo'lim qo'shish: pages/nom.js yarating va shu yerga bir qator yozing.
@@ -29,6 +29,43 @@
   };
 
   var tg = window.Telegram ? window.Telegram.WebApp : null;
+
+  // ===== v18: ⚡ API KESHI =====
+  // O'qish amallari (ro'yxatlar) shuncha ms eslab qolinadi. Bo'lim ochilganda eslab qolingani DARHOL beriladi
+  // va shu zahoti fonda yangisi so'raladi (keyingi ochilish uchun). Har qanday yozish (sotuv, kassa, narx...)
+  // muvaffaqiyatli bo'lsa - hamma eslab qolinganlar o'chiriladi, keyingi ochilish yangi ma'lumot oladi.
+  var CACHE_MS = { narxlar: 300000, kassa: 60000, muddat: 60000, tovarlar: 60000, sozlama: 60000,
+    xodimlar: 60000, xodim: 60000, hisobot: 60000, statistika: 60000 };
+  // Hech narsa yozmaydigan, lekin eslab qolinmaydigan amallar (qidiruvlar)
+  var LOOKUP = { men: 1, qidiruv: 1, kartochka: 1, muddat_qidir: 1, mahsulot_tekshir: 1, imp_reja: 1 };
+  var memo = {};
+  var warmed = false;
+
+  function cachedApi(action, extra) {
+    var ttl = CACHE_MS[action];
+    if (!ttl) {
+      var p = App.rawApi(action, extra);
+      if (!LOOKUP[action]) p.then(function (r) { if (r && r.ok) memo = {}; }); // yozish bo'ldi - kesh eskirdi
+      return p;
+    }
+    var key = action + "|" + JSON.stringify(extra || {});
+    function fetchNew() {
+      var ent = { t: Date.now(), done: false };
+      memo[key] = ent;
+      ent.p = App.rawApi(action, extra).then(function (r) {
+        ent.done = true;
+        if (!(r && r.ok) && memo[key] === ent) delete memo[key]; // xatoni eslab qolmaymiz
+        return r;
+      });
+      return ent.p;
+    }
+    var e = memo[key];
+    if (e && Date.now() - e.t < ttl) {
+      if (e.done) fetchNew(); // eskisini beramiz, fonda yangisini olamiz
+      return e.p;
+    }
+    return fetchNew();
+  }
   var root = document.getElementById("app");
   var loaded = {};   // yuklangan skriptlar
   var current = null; // { name, page }
@@ -73,7 +110,23 @@
 
     // v11: bot API'siga so'rov (doPost ?api=panel). Har so'rovda Telegram imzolagan initData ketadi -
     // bot kimligingizni shundan biladi. Manzil faqat script.google.com bo'lishi mumkin.
-    api: function (action, extra) {
+    // v18: ⚡ bo'limlar tez ochilishi uchun o'qish so'rovlari qisqa vaqt eslab qolinadi (pastda: cachedApi).
+    api: function (action, extra) { return cachedApi(action, extra); },
+
+    // v18: bo'lim fayllari va ma'lumotlarini oldindan (fonda) yuklab qo'yadi - panel ochilgandan keyin
+    warm: function (admin) {
+      if (warmed) return;
+      warmed = true;
+      Object.keys(PAGES).forEach(function (k) {
+        if (k === "panel" || k === "skaner") return;
+        App.loadScript(PAGES[k].file + "?v=" + VERSION).catch(function () {});
+      });
+      var list = ["narxlar", "kassa", "muddat"];
+      if (admin) list.push("tovarlar");
+      list.forEach(function (a) { App.api(a); });
+    },
+
+    rawApi: function (action, extra) {
       var q = new URLSearchParams(location.search);
       var url = q.get("api") || "", dokon = q.get("dokon") || "";
       if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url) || !dokon)

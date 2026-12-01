@@ -13,6 +13,7 @@
 //       A - toza (rangli kartochkalar), B - katta raqam (rangli sarlavha + katta "Yangi sotuv" tugmasi),
 //       C - ilova (Diqqat ro'yxati + pastki menyu). Bot dz yubormasa - A.
 //       Admin pastda "Ko'rinish: A B C" bilan boshqasini ko'rib chiqishi mumkin (faqat ekranda, saqlanmaydi).
+//  v18: ⚡ tez ochilish - oxirgi ma'lumot telefonda saqlanadi, panel darhol chiqadi, keyin yangilanadi.
 // ============================================================
 (function () {
   var ERR = {
@@ -253,16 +254,58 @@
     });
   }
 
+  // v18: ⚡ tez ochilish - oxirgi ma'lumot telefonda saqlanadi va DARHOL ko'rsatiladi,
+  // yangisi botdan kelgach jimgina almashtiriladi. Saqlanmasa ham (xato) - eski tartibda ishlaydi.
+  var SAVE_MAX_MS = 24 * 3600 * 1000; // 1 kundan eski saqlanganini ko'rsatmaymiz
+  function saveKey() {
+    try {
+      var q = new URLSearchParams(location.search);
+      var u = App.tg && App.tg.initDataUnsafe && App.tg.initDataUnsafe.user;
+      return "pn_men_" + (q.get("dokon") || "") + "_" + (u ? u.id : "");
+    } catch (e) { return ""; }
+  }
+  function readSaved() {
+    try {
+      var o = JSON.parse(localStorage.getItem(saveKey()) || "null");
+      if (o && o.r && o.r.ok && Date.now() - o.t < SAVE_MAX_MS) return o.r;
+    } catch (e) {}
+    return null;
+  }
+  function writeSaved(r) {
+    try { localStorage.setItem(saveKey(), JSON.stringify({ t: Date.now(), r: r })); } catch (e) {}
+  }
+
   function load() {
-    root.innerHTML = '<p class="muted">Yuklanyapti...</p>';
     if (!App.inTelegram) {
+      root.innerHTML = '<p class="muted">Yuklanyapti...</p>';
       showError({ err: "init" });
       return;
     }
+    // Avval: shu ochilishdagi oxirgi javob yoki telefonda saqlangani - darhol ekranga
+    var quick = last || readSaved();
+    if (quick) { show(quick); markUpdating(true); }
+    else root.innerHTML = '<p class="muted">Yuklanyapti...</p>';
     App.api("men").then(function (r) {
       if (!root) return;
-      if (r && r.ok) show(r); else showError(r || {});
+      if (r && r.ok) { writeSaved(r); show(r); if (App.warm) App.warm(!!r.admin); return; } // v18: bo'limlarni oldindan yuklash
+      // Ruxsat/obuna muammosi - eski ma'lumotni ko'rsatib turmaymiz
+      if (!quick || !(r && (r.err === "tarmoq" || r.err === "server"))) { showError(r || {}); return; }
+      markUpdating(false, "⚠️ Yangilab bo'lmadi - oxirgi ma'lumot ko'rsatilmoqda");
     });
+  }
+
+  // v18: pastda kichik yozuv: "yangilanmoqda..." yoki ogohlantirish
+  function markUpdating(on, text) {
+    if (!root) return;
+    var el = root.querySelector("#pn-upd");
+    if (!el) {
+      el = document.createElement("p");
+      el.id = "pn-upd";
+      el.className = "muted small";
+      el.style.textAlign = "center";
+      root.insertBefore(el, root.firstChild);
+    }
+    el.textContent = on ? "⏳ yangilanmoqda..." : (text || "");
   }
 
   App.register("panel", {

@@ -287,7 +287,7 @@
     else root.innerHTML = '<p class="muted">Yuklanyapti...</p>';
     App.api("men").then(function (r) {
       if (!root) return;
-      if (r && r.ok) { writeSaved(r); show(r); return; }
+      if (r && r.ok) { writeSaved(r); show(r); if (App.warm) App.warm(!!r.admin); return; } // v18: bo'limlarni oldindan yuklash
       // Ruxsat/obuna muammosi - eski ma'lumotni ko'rsatib turmaymiz
       if (!quick || !(r && (r.err === "tarmoq" || r.err === "server"))) { showError(r || {}); return; }
       markUpdating(false, "⚠️ Yangilab bo'lmadi - oxirgi ma'lumot ko'rsatilmoqda");

@@ -156,6 +156,9 @@
       if (r.skipped) notes.push("⏭ O'tkazib yuborildi: " + r.skipped + " qator (nomi yoki narxi yo'q)");
       if (r.dup) notes.push("🔁 Takrorlangan: " + r.dup + " (oxirgisi olinadi)");
       if (r.kirim) notes.push("📝 Kirim varag'iga yoziladi: " + r.kirim + " qator");
+      if (r.kgN) notes.push("⚖️ kg deb belgilanadi: " + r.kgN + " ta — <i>" + (r.kg || []).map(esc).join(", ") +
+        (r.kgN > (r.kg || []).length ? " va yana " + (r.kgN - r.kg.length) + " ta" : "") + "</i>" +
+        "<br><span class=\"muted\">Dona tovar bo'lsa — yuklagandan keyin jadvalda I ustunidagi \"kg\" ni o'chiring.</span>"); // v20.1
       if (notes.length) h += "<p class=\"small im-notes\">" + notes.join("<br>") + "</p>";
       if (nPend) h += "<button class=\"btn block im-gap\" id=\"im-sim\">🤔 O'xshash nomlarni ko'rib chiqish (" + nPend + ")</button>";
     }

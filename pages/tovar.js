@@ -251,7 +251,8 @@
         t.q = r.after;
         if (r.chegara !== undefined) data().chegara = Number(r.chegara) || 0;
         flash = "✅ <b>" + esc(r.name) + "</b>: " + (r.before === null ? "yo'q" : fmtQty(r.before)) + " → <b>" + fmtQty(r.after) + " " + unit(t) + "</b>" +
-          (r.after <= 0 ? " 🔴 tugagan" : r.after <= data().chegara ? " ⚠️ kam" : "");
+          (r.after <= 0 ? " 🔴 tugagan" : r.after <= data().chegara ? " ⚠️ kam" : "") +
+          (r.taftish ? "<br>" + String(r.taftish).replace(/\n/g, "<br>") : ""); // v20: 📉 taftish farqi
       }
       App.haptic("success");
       showList();

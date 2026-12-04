@@ -181,7 +181,9 @@
       pendingN = "";
       flash = r.dup ? "✅ Bu hisobot allaqachon yozilgan." :
         '<div class="sv-done-h">✅ Qabul qilindi</div><div class="muted small">' + esc(r.sana) + " " + esc(r.vaqt) +
-        " · 💰 Jami savdo: <b>" + money(r.jami) + "</b> so'm</div><p class=\"small muted\">Hisobot botga ham yuborildi (❌ tugmasi bilan).</p>";
+        " · 💰 Jami savdo: <b>" + money(r.jami) + "</b> so'm</div>" +
+        (r.farq ? '<div class="small ks-farq im-gap">' + String(r.farq).replace(/^\n+/, "").replace(/\n/g, "<br>") + "</div>" : "") + // v20: 🔎 bot bilan solishtirish
+        "<p class=\"small muted\">Hisobot botga ham yuborildi (❌ tugmasi bilan).</p>";
       if (r.k && r.k.ok) data = r.k;
       draw(false);
       App.haptic("success");

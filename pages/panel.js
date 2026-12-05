@@ -82,7 +82,7 @@
   function setDesign(dz) {
     App.dz = dz;
     document.body.classList.remove("dz-a", "dz-b", "dz-c");
-    document.body.classList.add("dz-" + dz.toLowerCase());
+    document.body.classList.add("dz-" + dz.toLowerCase(), "prem"); // v19: 👑 premium (ranglar - app.css)
   }
 
   // Ko'rinadigan bo'limlar: { x, on, old }
@@ -141,9 +141,11 @@
   // ===== B - KATTA RAQAM =====
   function viewB(r, items) {
     var t = totals(r), q = r.qoldiq || {};
-    var html = '<div class="b-top"><div class="b-shop">🏪 ' + App.esc(r.d) + " · bugun</div>" +
+    // v19: 👑 premium - chapda tarozi emblemi, orqada Registon (CSS); ma'lumotlar avvalgidek
+    var html = '<div class="b-top"><img class="b-emb" src="assets/img/tarozi_emblem.png" alt="">' +
+      '<div class="b-tx"><div class="b-shop">🏪 ' + App.esc(r.d) + " · bugun</div>" +
       '<div class="b-big">' + money(t.sum) + "</div>" +
-      '<div class="b-sub">so\'m · ' + t.chek + " ta chek" + (t.mine ? " (siz)" : "") + "</div></div>";
+      '<div class="b-sub">so\'m · ' + t.chek + " ta chek" + (t.mine ? " (siz)" : "") + "</div></div></div>";
     html += '<div class="muted small b-who">' + subtitle(r) + "</div>";
     var rows = "";
     if (!t.mine) {
@@ -211,7 +213,8 @@
     return html + "</nav>";
   }
 
-  var VIEWS = { A: viewA, B: viewB, C: viewC };
+  // v19: 👑 uchala ko'rinish premium tuzilishda (rangi har xil: A krem, B zumrad, C tun). Eski viewA/viewC saqlangan.
+  var VIEWS = { A: viewB, B: viewB, C: viewB };
 
   function show(r) {
     last = r;

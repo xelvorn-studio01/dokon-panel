@@ -248,3 +248,74 @@ body.dz-b .tv-chip.sel, body.dz-c .tv-chip.sel { background: var(--btn); color: 
 .c-nav a span { font-size: 20px; }
 .c-nav a.sel { color: var(--btn); font-weight: 600; }
 .c-nav a.off { opacity: .45; pointer-events: none; }
+
+/* ===== v19: 👑 PREMIUM (A krem · B zumrad · C tun) - Samarqand uslubi. Faqat ko'rinish: tugmalar, data-sec, API o'zgarmagan.
+   body.prem - panel qo'yadi; ranglar body.dz-a/-b/-c dagi o'zgaruvchilardan. Rasmlar: assets/img/. */
+body.dz-a { --bg:#f6eedc; --card:#fff9ec; --text:#1e2a22; --hint:#6b5a3a; --ok:#1d8a4a; --err:#c0392b;
+  --pbg: radial-gradient(120% 70% at 50% 0%, #fbf5e6 0%, #f3e8cf 60%, #e9dbb9 100%);
+  --pcard: linear-gradient(180deg, #fffaf0, #f7eedb); --pbd: rgba(184,134,42,.55); --pin:#fffdf7; --psec:#fff9ec;
+  --pov: linear-gradient(90deg, rgba(251,245,230,.98) 0%, rgba(251,245,230,.88) 42%, rgba(251,245,230,.2) 78%, rgba(251,245,230,0) 100%);
+  --pimg: url("../img/registon_kunduz.jpg"); --pbig:#0f5c43; --ptx:#1e2a22; --pts: none; --pshop:#8a6a1f;
+  --ptile: linear-gradient(180deg, #fffaf0, #f3e6c8); --ptile-t:#1e2a22;
+  --prows: linear-gradient(180deg, #145a45, #0b3a2d); --prows-t:#fff6e0;
+  --psell: linear-gradient(180deg, #f3d77a, #d4a537 55%, #b8862a); --psell-t:#1b2a1f; --psell-bd:#f3d77a; }
+body.dz-b { --bg:#0b3a2d; --card:#0f4636; --text:#fff6e0; --hint:#d8c38e; --ok:#6fdc98; --err:#ff7a6b;
+  --pbg: radial-gradient(120% 70% at 50% 0%, #135a45 0%, #0b3a2d 55%, #072a20 100%);
+  --pcard: linear-gradient(180deg, rgba(20,90,69,.92), rgba(9,52,40,.95)); --pbd: rgba(212,165,55,.55); --pin:#082e24; --psec: rgba(8,46,36,.85);
+  --pov: linear-gradient(90deg, rgba(7,42,32,.97) 0%, rgba(7,42,32,.85) 42%, rgba(7,42,32,.15) 78%, rgba(7,42,32,0) 100%);
+  --pimg: url("../img/registon_kunduz.jpg"); --pbig:#ffd76a; --ptx:#fff6e0; --pts: 0 2px 6px rgba(0,0,0,.6); --pshop:#f3d77a;
+  --ptile: linear-gradient(180deg, #17634c 0%, #0d4234 100%); --ptile-t:#fff6e0;
+  --prows: linear-gradient(180deg, rgba(20,90,69,.92), rgba(9,52,40,.95)); --prows-t:#fff6e0;
+  --psell: linear-gradient(180deg, #f3d77a, #d4a537 55%, #b8862a); --psell-t:#1b2a1f; --psell-bd:#f3d77a; }
+body.dz-c { --bg:#0a1a3a; --card:#10224a; --text:#eef2ff; --hint:#b9c3e0; --ok:#6fdc98; --err:#ff7a6b;
+  --pbg: radial-gradient(120% 70% at 50% 0%, #1a2f66 0%, #0a1a3a 55%, #060f26 100%);
+  --pcard: linear-gradient(180deg, rgba(26,47,102,.92), rgba(10,26,58,.95)); --pbd: rgba(212,165,55,.55); --pin:#071330; --psec: rgba(7,19,48,.85);
+  --pov: linear-gradient(90deg, rgba(6,15,38,.97) 0%, rgba(6,15,38,.82) 42%, rgba(6,15,38,.12) 78%, rgba(6,15,38,0) 100%);
+  --pimg: url("../img/registon_tun.jpg"); --pbig:#ffd76a; --ptx:#eef2ff; --pts: 0 2px 6px rgba(0,0,0,.6); --pshop:#f3d77a;
+  --ptile: linear-gradient(180deg, #1c3570 0%, #0d1f4a 100%); --ptile-t:#eef2ff;
+  --prows: linear-gradient(180deg, rgba(26,47,102,.92), rgba(10,26,58,.95)); --prows-t:#eef2ff;
+  --psell: linear-gradient(180deg, #4fd18f, #1d9e75 55%, #127a59); --psell-t:#ffffff; --psell-bd:#8be3b6; }
+body.prem { --btn:#d4a537; --btn-text:#1b2a1f; --gold:#d4a537; --gold2:#f3d77a; position: relative; min-height: 100vh; background: var(--pbg); }
+body.prem::before, body.prem::after { content: ""; position: absolute; bottom: 0; width: 150px; height: 81px;
+  background: url("../img/burchak.png") no-repeat center / contain; pointer-events: none; z-index: 0; opacity: .9; }
+body.prem::after { right: 0; }
+body.prem::before { left: 0; transform: scaleX(-1); }
+body.prem #app { position: relative; z-index: 1; padding-bottom: 100px; }
+body.prem .card { background: var(--pcard); border: 1.5px solid var(--pbd); box-shadow: 0 6px 16px rgba(0,0,0,.2); }
+body.prem input.field { background: var(--pin); color: var(--text); border-color: var(--pbd); }
+body.prem input.field::placeholder { color: var(--hint); opacity: .8; }
+body.prem .btn { background: linear-gradient(180deg, #f3d77a, #d4a537 55%, #b8862a); color: #1b2a1f; font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 4px 10px rgba(0,0,0,.25); }
+body.prem .btn.secondary, body.prem .card .btn.secondary { background: var(--psec); color: var(--text); border: 1.5px solid var(--pbd); box-shadow: none; }
+body.prem .tv-chip { background: var(--psec); color: var(--text); border: 1.5px solid var(--pbd); }
+body.prem .tv-chip.sel, body.prem .card .btn.sel, body.prem .btn.sel { background: linear-gradient(180deg, #f3d77a, #d4a537); color: #1b2a1f; border-color: #f3d77a; }
+body.dz-b.prem h1, body.dz-c.prem h1 { color: var(--gold2); }
+body.dz-a.prem h1 { color: #0f5c43; }
+/* Bosh sahifa */
+body.prem .b-top { position: relative; display: flex; align-items: center; gap: 12px; min-height: 150px; padding: 14px 12px;
+  border: 2px solid var(--gold); border-radius: 20px; color: var(--ptx); overflow: hidden;
+  background: var(--pov), var(--pimg) 70% 40% / cover no-repeat;
+  box-shadow: 0 8px 20px rgba(0,0,0,.3), inset 0 0 0 1px rgba(243,215,122,.25); }
+body.prem .b-emb { flex: 0 0 84px; width: 84px; height: 84px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }
+body.prem .b-tx { min-width: 0; text-shadow: var(--pts); }
+body.prem .b-shop { color: var(--pshop); opacity: 1; font-weight: 600; }
+body.prem .b-big { font-size: 40px; color: var(--pbig); }
+body.prem .b-sub { opacity: 1; color: var(--ptx); }
+body.prem .b-who { text-align: center; margin: 10px auto; padding: 6px 14px; width: fit-content; max-width: 100%;
+  border: 1.5px solid var(--pbd); border-radius: 999px; background: var(--psec); color: var(--text); }
+body.prem .b-rows { padding: 2px 14px; background: var(--prows); color: var(--prows-t); }
+body.prem .b-row { border-bottom-color: rgba(212,165,55,.25); padding: 11px 0; }
+body.prem .b-row .muted { color: var(--prows-t); }
+body.prem .b-row b { font-size: 18px; }
+body.prem .b-row b.err { background: linear-gradient(180deg, #f3d77a, #d4a537); color: #8a1c12; padding: 1px 12px; border-radius: 999px; }
+body.prem .b-sell { position: relative; font-size: 21px; padding: 17px; border-radius: 999px; border: 2px solid var(--psell-bd);
+  background: var(--psell); color: var(--psell-t);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 8px 18px rgba(0,0,0,.35), 0 0 0 4px rgba(212,165,55,.18); }
+body.prem .b-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+body.prem .b-grid a { justify-content: center; min-height: 86px; padding: 10px 6px; border-radius: 16px; color: var(--ptile-t);
+  font-size: 13px; font-weight: 600; border: 1.5px solid rgba(212,165,55,.7); background: var(--ptile);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 5px 12px rgba(0,0,0,.25); }
+body.prem .b-grid a:active { transform: translateY(1px); }
+body.prem .b-ico { width: 40px; height: 40px; font-size: 28px; background: none; }
+body.prem .pn-foot .muted { color: var(--hint); }
+@media (max-width: 360px) { body.prem .b-emb { flex-basis: 64px; width: 64px; height: 64px; } body.prem .b-big { font-size: 32px; } }

@@ -82,7 +82,7 @@
   function setDesign(dz) {
     App.dz = dz;
     document.body.classList.remove("dz-a", "dz-b", "dz-c");
-    document.body.classList.add("dz-" + dz.toLowerCase());
+    document.body.classList.add("dz-" + dz.toLowerCase(), "prem"); // v19: 👑 premium (ranglar - app.css)
   }
 
   // Ko'rinadigan bo'limlar: { x, on, old }
@@ -213,7 +213,8 @@
     return html + "</nav>";
   }
 
-  var VIEWS = { A: viewA, B: viewB, C: viewC };
+  // v19: 👑 uchala ko'rinish premium tuzilishda (rangi har xil: A krem, B zumrad, C tun). Eski viewA/viewC saqlangan.
+  var VIEWS = { A: viewB, B: viewB, C: viewB };
 
   function show(r) {
     last = r;

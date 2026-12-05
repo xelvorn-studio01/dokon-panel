@@ -256,11 +256,12 @@ body.dz-b {
   --btn: #d4a537; --btn-text: #1b2a1f; --ok: #6fdc98; --err: #ff7a6b; --gold: #d4a537; --gold2: #f3d77a;
   background: radial-gradient(120% 70% at 50% 0%, #135a45 0%, #0b3a2d 55%, #072a20 100%) fixed;
 }
-body.dz-b::before, body.dz-b::after { content: ""; position: fixed; bottom: 0; width: 150px; height: 81px;
+body.dz-b { position: relative; min-height: 100vh; }
+body.dz-b::before, body.dz-b::after { content: ""; position: absolute; bottom: 0; /* v19.1: sahifa oxirida, ekranga yopishmaydi */ width: 150px; height: 81px;
   background: url("../img/burchak.png") no-repeat center / contain; pointer-events: none; z-index: 0; opacity: .9; }
 body.dz-b::after { right: 0; }
 body.dz-b::before { left: 0; transform: scaleX(-1); }
-body.dz-b #app { position: relative; z-index: 1; padding-bottom: 96px; }
+body.dz-b #app { position: relative; z-index: 1; padding-bottom: 100px; }
 body.dz-b .card { background: linear-gradient(180deg, rgba(20,90,69,.92), rgba(9,52,40,.95)); border: 1.5px solid rgba(212,165,55,.55);
   box-shadow: 0 6px 16px rgba(0,0,0,.28); }
 body.dz-b input.field { background: #082e24; color: var(--text); border-color: rgba(212,165,55,.55); }

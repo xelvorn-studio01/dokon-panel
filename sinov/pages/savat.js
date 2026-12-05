@@ -575,6 +575,7 @@
           { facingMode: "environment" },
           {
             fps: 12,
+            videoConstraints: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 }, advanced: [{ focusMode: "continuous" }] }, // v14.2: yuqori sifat + avtofokus (shtrix chiziqlari aniq)
             qrbox: function (w, h) {
               var bw = Math.max(150, Math.floor(w * 0.9));
               return { width: bw, height: Math.max(80, Math.floor(Math.min(h, bw) * 0.45)) };

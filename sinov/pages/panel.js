@@ -141,9 +141,11 @@
   // ===== B - KATTA RAQAM =====
   function viewB(r, items) {
     var t = totals(r), q = r.qoldiq || {};
-    var html = '<div class="b-top"><div class="b-shop">🏪 ' + App.esc(r.d) + " · bugun</div>" +
+    // v19: 👑 premium - chapda tarozi emblemi, orqada Registon (CSS); ma'lumotlar avvalgidek
+    var html = '<div class="b-top"><img class="b-emb" src="assets/img/tarozi_emblem.png" alt="">' +
+      '<div class="b-tx"><div class="b-shop">🏪 ' + App.esc(r.d) + " · bugun</div>" +
       '<div class="b-big">' + money(t.sum) + "</div>" +
-      '<div class="b-sub">so\'m · ' + t.chek + " ta chek" + (t.mine ? " (siz)" : "") + "</div></div>";
+      '<div class="b-sub">so\'m · ' + t.chek + " ta chek" + (t.mine ? " (siz)" : "") + "</div></div></div>";
     html += '<div class="muted small b-who">' + subtitle(r) + "</div>";
     var rows = "";
     if (!t.mine) {

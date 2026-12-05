@@ -248,3 +248,55 @@ body.dz-b .tv-chip.sel, body.dz-c .tv-chip.sel { background: var(--btn); color: 
 .c-nav a span { font-size: 20px; }
 .c-nav a.sel { color: var(--btn); font-weight: 600; }
 .c-nav a.off { opacity: .45; pointer-events: none; }
+
+/* ===== v19: 👑 B - PREMIUM (zumrad-yashil + oltin, Samarqand). Faqat ko'rinish: tugmalar, data-sec, API o'zgarmagan.
+   Rasmlar: assets/img/ (registon_kunduz.jpg, tarozi_emblem.png, burchak.png). Butun ilova (ichki bo'limlar ham) shu ranglarda. */
+body.dz-b {
+  --bg: #0b3a2d; --card: #0f4636; --text: #fff6e0; --hint: #d8c38e;
+  --btn: #d4a537; --btn-text: #1b2a1f; --ok: #6fdc98; --err: #ff7a6b; --gold: #d4a537; --gold2: #f3d77a;
+  background: radial-gradient(120% 70% at 50% 0%, #135a45 0%, #0b3a2d 55%, #072a20 100%) fixed;
+}
+body.dz-b::before, body.dz-b::after { content: ""; position: fixed; bottom: 0; width: 150px; height: 81px;
+  background: url("../img/burchak.png") no-repeat center / contain; pointer-events: none; z-index: 0; opacity: .9; }
+body.dz-b::after { right: 0; }
+body.dz-b::before { left: 0; transform: scaleX(-1); }
+body.dz-b #app { position: relative; z-index: 1; padding-bottom: 96px; }
+body.dz-b .card { background: linear-gradient(180deg, rgba(20,90,69,.92), rgba(9,52,40,.95)); border: 1.5px solid rgba(212,165,55,.55);
+  box-shadow: 0 6px 16px rgba(0,0,0,.28); }
+body.dz-b input.field { background: #082e24; color: var(--text); border-color: rgba(212,165,55,.55); }
+body.dz-b input.field::placeholder { color: rgba(216,195,142,.7); }
+body.dz-b .btn { background: linear-gradient(180deg, #f3d77a, #d4a537 55%, #b8862a); color: #1b2a1f; font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 4px 10px rgba(0,0,0,.3); }
+body.dz-b .btn.secondary, body.dz-b .card .btn.secondary { background: rgba(8,46,36,.85); color: var(--text); border: 1.5px solid rgba(212,165,55,.6); box-shadow: none; }
+body.dz-b .tv-chip { background: rgba(8,46,36,.85); color: var(--text); border: 1.5px solid rgba(212,165,55,.6); }
+body.dz-b .tv-chip.sel { background: linear-gradient(180deg, #f3d77a, #d4a537); color: #1b2a1f; border-color: #f3d77a; }
+body.dz-b h1 { color: var(--gold2); }
+/* Bosh sahifa */
+body.dz-b .b-top { position: relative; display: flex; align-items: center; gap: 12px; min-height: 150px; padding: 14px 12px;
+  border: 2px solid var(--gold); border-radius: 20px; color: var(--text); overflow: hidden;
+  background: linear-gradient(90deg, rgba(7,42,32,.97) 0%, rgba(7,42,32,.85) 42%, rgba(7,42,32,.15) 78%, rgba(7,42,32,0) 100%),
+              url("../img/registon_kunduz.jpg") 70% 40% / cover no-repeat;
+  box-shadow: 0 8px 20px rgba(0,0,0,.35), inset 0 0 0 1px rgba(243,215,122,.25); }
+body.dz-b .b-emb { flex: 0 0 84px; width: 84px; height: 84px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }
+body.dz-b .b-tx { min-width: 0; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+body.dz-b .b-shop { color: var(--gold2); opacity: 1; font-weight: 600; }
+body.dz-b .b-big { font-size: 40px; color: #ffd76a; }
+body.dz-b .b-sub { opacity: 1; color: #fff6e0; }
+body.dz-b .b-who { text-align: center; margin: 10px auto; padding: 6px 14px; width: fit-content; max-width: 100%;
+  border: 1.5px solid rgba(212,165,55,.6); border-radius: 999px; background: rgba(7,42,32,.7); color: var(--text); }
+body.dz-b .b-rows { padding: 2px 14px; }
+body.dz-b .b-row { border-bottom-color: rgba(212,165,55,.25); padding: 11px 0; }
+body.dz-b .b-row .muted { color: var(--text); }
+body.dz-b .b-row b { font-size: 18px; }
+body.dz-b .b-row b.err { background: linear-gradient(180deg, #f3d77a, #d4a537); color: #8a1c12; padding: 1px 12px; border-radius: 999px; }
+body.dz-b .b-sell { position: relative; font-size: 21px; padding: 17px; border-radius: 999px; border: 2px solid #f3d77a;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.55), 0 8px 18px rgba(0,0,0,.4), 0 0 0 4px rgba(212,165,55,.18); }
+body.dz-b .b-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+body.dz-b .b-grid a { justify-content: center; min-height: 86px; padding: 10px 6px; border-radius: 16px; color: var(--text);
+  font-size: 13px; font-weight: 600; border: 1.5px solid rgba(212,165,55,.7);
+  background: linear-gradient(180deg, #17634c 0%, #0d4234 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 5px 12px rgba(0,0,0,.35); }
+body.dz-b .b-grid a:active { transform: translateY(1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 2px 6px rgba(0,0,0,.35); }
+body.dz-b .b-ico { width: 40px; height: 40px; font-size: 28px; background: none; }
+body.dz-b .pn-foot .muted { color: rgba(216,195,142,.75); }
+@media (max-width: 360px) { body.dz-b .b-emb { flex-basis: 64px; width: 64px; height: 64px; } body.dz-b .b-big { font-size: 32px; } }
